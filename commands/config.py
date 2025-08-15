@@ -45,13 +45,12 @@ def config_set(key: Optional[str] = None, value: Optional[Any] = None):
     max_chunk_tokens = current_params.get("max_chunk_tokens", 512)
     top_k = current_params.get("top_k", 5)
 
-
     # check if .env exists already and set api key value
     api_key = ""
     env = Path(".env")
     load_dotenv(dotenv_path=env)
 
-    if not env.is_file():
+    if not env.is_file(): #create .env if it doesn't exist
         env.touch(exist_ok=True)
 
     api_key = mask_secret(os.getenv("API_KEY")) # NOTE: this will return none if its empty
