@@ -1,0 +1,6 @@
+{
+  "local_dirs": [],
+  "s3_buckets": [],
+  "gcs_buckets": [],
+  "check_interval": 30
+}
